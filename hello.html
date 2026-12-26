@@ -1,9 +1,548 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Hello World</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Meet Godspeed Racing: our team, our drivers, and the people behind the pace.">
+  <title>Godspeed Racing — Built for the city. Driven to go further.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101010;
+      --paper: #f7f7f5;
+      --white: #fff;
+      --muted: #777773;
+      --line: #dededb;
+      --pink: #f04b91;
+      --content-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Arial", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px max(6vw, calc((100vw - var(--content-width)) / 2));
+      color: var(--white);
+    }
+
+    .wordmark {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .wordmark span {
+      color: var(--pink);
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    .site-nav a {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 160ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--pink);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(760px, 100vh);
+      min-height: min(760px, 100svh);
+      overflow: hidden;
+      place-items: center;
+      padding: 120px 24px 150px;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 38%, #303033 0, #181819 42%, #101010 78%);
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 180px;
+      background: linear-gradient(transparent, var(--ink));
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 660px);
+    }
+
+    .eyebrow {
+      margin: 0 0 25px;
+      color: var(--pink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .logo-placeholder {
+      display: grid;
+      width: min(290px, 70vw);
+      aspect-ratio: 1;
+      margin: 0 auto 32px;
+      border: 1px dashed #777;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 3%);
+      place-content: center;
+      gap: 12px;
+    }
+
+    .logo-placeholder svg {
+      width: 44px;
+      height: 44px;
+      margin: auto;
+      color: var(--pink);
+    }
+
+    .logo-placeholder span {
+      color: #c7c7c7;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 5.25rem);
+      font-weight: 800;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--pink);
+    }
+
+    .hero-copy {
+      max-width: 430px;
+      margin: 19px auto 0;
+      color: #c2c2c2;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 28px;
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .hero-link span {
+      color: var(--pink);
+      font-size: 1.1rem;
+    }
+
+    .skyline {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: clamp(115px, 19vw, 210px);
+      color: #090909;
+    }
+
+    .section {
+      padding: 112px 24px;
+    }
+
+    .section-inner {
+      width: min(100%, var(--content-width));
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-label::before {
+      width: 24px;
+      height: 2px;
+      background: var(--pink);
+      content: "";
+    }
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      align-items: start;
+      gap: clamp(40px, 8vw, 110px);
+    }
+
+    .about h2,
+    .drivers h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1.04;
+      text-transform: uppercase;
+    }
+
+    .about h2 span {
+      color: var(--pink);
+    }
+
+    .about-copy {
+      padding-top: 34px;
+    }
+
+    .about-copy p {
+      margin: 0 0 18px;
+      color: #5d5d5b;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .drivers {
+      background: var(--paper);
+    }
+
+    .drivers-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+
+    .drivers-intro {
+      max-width: 310px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .driver-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .driver-card {
+      min-width: 0;
+      background: var(--white);
+    }
+
+    .driver-photo {
+      display: grid;
+      min-height: 300px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      color: #777;
+      background:
+        linear-gradient(145deg, transparent 49.8%, rgb(255 255 255 / 30%) 50%, transparent 50.2%),
+        linear-gradient(35deg, transparent 49.8%, rgb(255 255 255 / 24%) 50%, transparent 50.2%),
+        #e8e8e6;
+      place-items: center;
+    }
+
+    .driver-photo svg {
+      width: 66px;
+      height: 66px;
+      color: #a4a4a1;
+    }
+
+    .driver-details {
+      padding: 23px 24px 26px;
+    }
+
+    .driver-number {
+      margin: 0 0 8px;
+      color: var(--pink);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .driver-details h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    .driver-details p:last-child {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 27px max(6vw, calc((100vw - var(--content-width)) / 2));
+      color: #b8b8b8;
+      background: var(--ink);
+      font-size: 0.72rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .footer-mark {
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .footer-mark span {
+      color: var(--pink);
+    }
+
+    @media (max-width: 720px) {
+      .site-header {
+        padding: 22px 24px;
+      }
+
+      .site-nav {
+        gap: 18px;
+      }
+
+      .site-nav a {
+        font-size: 0.62rem;
+      }
+
+      .hero {
+        min-height: 700px;
+        min-height: 100svh;
+        padding-bottom: 130px;
+      }
+
+      .section {
+        padding: 78px 24px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .about-copy {
+        padding-top: 10px;
+      }
+
+      .drivers-heading {
+        align-items: start;
+        flex-direction: column;
+        margin-bottom: 30px;
+      }
+
+      .driver-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .driver-photo {
+        min-height: 260px;
+        aspect-ratio: 16 / 10;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .hero {
+        padding-top: 145px;
+      }
+
+      .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello World</h1>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Godspeed Racing home">Godspeed<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#team">The team</a>
+      <a href="#drivers">Drivers</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">City born. Race driven.</p>
+        <div class="logo-placeholder" role="img" aria-label="Placeholder for the Godspeed Racing team logo">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M8 34.5 19.3 13h8L16 34.5H8Z" fill="currentColor"/>
+            <path d="M22.1 34.5 33.4 13h6.6L28.7 34.5h-6.6Z" fill="currentColor" opacity=".55"/>
+          </svg>
+          <span>Team logo goes here</span>
+        </div>
+        <h1 id="hero-title">Godspeed <span>Racing</span></h1>
+        <p class="hero-copy">A team with the city in our corner and our eyes on what’s next.</p>
+        <a class="hero-link" href="#team">Meet the team <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <svg class="skyline" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path fill="currentColor" d="M0 240V150h47v-34h25v34h23V93h13V70h8v23h19v57h26V112h19V78h9V47h7V31h6v16h8v31h17v39h29V86h17V58h10V34h7V17h8v17h9v24h12v28h19v68h30V97h14V75h12V49h8V26h8v23h11v26h14v22h20v53h34V78h24V48h10V20h7V0h8v20h9v28h19v30h21v93h25v-48h20v-27h12v-34h9v-22h8V8h8v12h8v22h10v24h14v25h22v60h36V105h15V85h19V59h11V33h8V15h8v18h8v26h15v26h22v70h29v-44h18V70h12V43h8V21h8v22h11v27h15v32h19v49h32v-63h19V91h20V55h9V32h8V17h7v15h9v23h15v36h20v60h40v-49h20V77h18V49h8V29h9v20h11v28h17v33h21v40h28v-71h19V68h19V42h11V23h8V8h8v15h9v19h16v26h16v54h29v-86h21V14h8v24h13v28h16v47h27v127H0Z"/>
+      </svg>
+    </section>
+
+    <section class="section about" id="team" aria-labelledby="team-title">
+      <div class="section-inner about-grid">
+        <div>
+          <p class="section-label">Who we are</p>
+          <h2 id="team-title">More than a team.<br><span>A city in motion.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>We’re Godspeed Racing: a crew brought together by a love of racing, a shared home in the city, and the drive to keep getting better.</p>
+          <p>From the people behind the scenes to the racers on the grid, this is our team and our journey. We’re just getting started—there’s plenty more road ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section drivers" id="drivers" aria-labelledby="drivers-title">
+      <div class="section-inner">
+        <div class="drivers-heading">
+          <div>
+            <p class="section-label">Meet the crew</p>
+            <h2 id="drivers-title">Our racers</h2>
+          </div>
+          <p class="drivers-intro">The faces behind the helmets. Racer photos and bios can be added here as they’re ready.</p>
+        </div>
+
+        <div class="driver-grid">
+          <article class="driver-card">
+            <div class="driver-photo" role="img" aria-label="Placeholder for racer one’s photo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 57c1.8-12.1 10.7-18 22-18s20.2 5.9 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="driver-details">
+              <p class="driver-number">Driver 01</p>
+              <h3>Racer name</h3>
+              <p>Add a short bio, racing background, or a little about what drives this racer.</p>
+            </div>
+          </article>
+
+          <article class="driver-card">
+            <div class="driver-photo" role="img" aria-label="Placeholder for racer two’s photo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 57c1.8-12.1 10.7-18 22-18s20.2 5.9 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="driver-details">
+              <p class="driver-number">Driver 02</p>
+              <h3>Racer name</h3>
+              <p>Add a short bio, racing background, or a little about what drives this racer.</p>
+            </div>
+          </article>
+
+          <article class="driver-card">
+            <div class="driver-photo" role="img" aria-label="Placeholder for racer three’s photo">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="22" r="12" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 57c1.8-12.1 10.7-18 22-18s20.2 5.9 22 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="driver-details">
+              <p class="driver-number">Driver 03</p>
+              <h3>Racer name</h3>
+              <p>Add a short bio, racing background, or a little about what drives this racer.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark">Godspeed<span>.</span> Racing</p>
+    <p>Built for the city. Driven to go further.</p>
+  </footer>
 </body>
 </html>
