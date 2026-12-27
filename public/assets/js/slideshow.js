@@ -15,7 +15,20 @@ let activeLayer = 0;
 let requestedSlide = 0;
 let slideRequest = 0;
 let slideshowTimer;
+let preloadedImage;
 let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function preloadNextSlide(index) {
+  const nextSlide = (index + 1) % teamSlides.length;
+  const nextImageUrl = new URL(teamSlides[nextSlide], document.baseURI).href;
+  if (preloadedImage && preloadedImage.src === nextImageUrl) {
+    return;
+  }
+
+  preloadedImage = new Image();
+  preloadedImage.decoding = "async";
+  preloadedImage.src = nextImageUrl;
+}
 
 function showAdjacentSlide(direction) {
   const nextSlide = (requestedSlide + direction + teamSlides.length) % teamSlides.length;
@@ -36,6 +49,7 @@ function showAdjacentSlide(direction) {
     outgoingImage.setAttribute("aria-hidden", "true");
     activeLayer = nextLayer;
     requestedSlide = nextSlide;
+    preloadNextSlide(nextSlide);
   };
   incomingImage.onerror = () => {
     if (request === slideRequest) {
@@ -45,6 +59,8 @@ function showAdjacentSlide(direction) {
   };
   incomingImage.src = teamSlides[nextSlide];
 }
+
+preloadNextSlide(requestedSlide);
 
 function updateSlideshowTimer() {
   window.clearInterval(slideshowTimer);

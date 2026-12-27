@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Find a Godspeed Collective group ride in Louisville.">
+  <title>Group Rides — Godspeed Racing</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <script src="assets/js/group-rides.js" defer></script>
+  <script src="https://strava-embeds.com/embed.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Godspeed Racing home">Godspeed<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/hello.html#team">The team</a>
+      <a href="/hello.html#riders">Riders</a>
+      <a href="/rides" aria-current="page">Group rides</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="rides-hero" aria-labelledby="rides-title">
+      <div class="rides-hero-content">
+        <p class="rides-kicker">Louisville, Kentucky · Godspeed Collective</p>
+        <h1 id="rides-title">Ride together.<br><span>Find your group.</span></h1>
+        <p class="rides-hero-copy">Different pace groups, one cycling community. Find a ride and meet us on the road.</p>
+        <a class="hero-link" href="#ride-groups">Explore the groups <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section ride-groups" id="ride-groups" aria-labelledby="groups-title">
+      <div class="section-inner">
+        <div class="ride-groups-heading">
+          <div>
+            <p class="section-label">Find your pace</p>
+            <h2 id="groups-title">Group rides</h2>
+          </div>
+          <p>Ride schedules, meet-up details, and routes will be posted here as they’re announced.</p>
+        </div>
+
+        <div class="ride-grid">
+          <group-ride
+            ride-group="Group A"
+            description="Ride pace, schedule, and meet-up details will be added when the next ride is planned."
+            strava-url="https://www.strava.com/routes/3203168551932913666"
+            embed-type="activity"
+            embed-id="18082091463"
+            embed-style="standard"
+            embed-from-embed="false"
+            embed-token="BUdytI7HMQrLt3nqd5s65zXphFPeRB2uoC_jPc97SeA">
+          </group-ride>
+          <group-ride
+            ride-group="Group B"
+            description="Ride pace, schedule, and meet-up details will be added when the next ride is planned."
+            strava-url="https://www.strava.com/routes/3203168551932913666"
+            embed-type="route"
+            embed-id="3203168551932913666"
+            embed-style="standard"
+            embed-map-hash="10.91/38.2475/-85.7476"
+            embed-from-embed="true"
+            embed-token="eCft2eOEjpyx6Rryiy9-81YJlXw3WPO_U5X59liUoVE">
+          </group-ride>
+          <group-ride
+            ride-group="Group C"
+            description="Ride pace, schedule, and meet-up details will be added when the next ride is planned.">
+          </group-ride>
+        </div>
+      </div>
+    </section>
+
+    <template id="group-ride-template">
+      <article class="ride-card">
+        <div class="ride-card-copy">
+          <p class="ride-card-label">Godspeed Collective</p>
+          <h3 data-ride-group></h3>
+          <p class="ride-card-description" data-ride-description></p>
+        </div>
+        <div class="ride-map-placeholder" data-route-placeholder>
+          <p class="ride-map-label">Route preview</p>
+          <p>Add a Strava embed URL or activity embed to show the preview here.</p>
+        </div>
+        <div class="strava-embed-container" data-strava-embed hidden>
+          <div data-strava-placeholder></div>
+        </div>
+        <iframe class="ride-map" title="" loading="lazy" hidden></iframe>
+        <a class="ride-strava-link" target="_blank" rel="noopener noreferrer" hidden><span data-strava-link-label></span> <span aria-hidden="true">↗</span></a>
+      </article>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark">Godspeed<span>.</span> Racing</p>
+    <p>Built for the city. Driven to go further.</p>
+  </footer>
+</body>
+</html>
