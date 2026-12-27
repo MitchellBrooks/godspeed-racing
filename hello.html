@@ -25,7 +25,26 @@
         <div class="team-slideshow" aria-label="Godspeed Racing team images">
           <img class="team-slide is-active" src="assets/img/splash_image.JPG" alt="Godspeed Racing team">
           <img class="team-slide" alt="" aria-hidden="true">
-          <button class="slideshow-toggle" type="button" aria-label="Pause slideshow">Pause</button>
+          <div class="slideshow-controls" role="group" aria-label="Slideshow controls">
+            <button class="slideshow-control" type="button" aria-label="Previous image">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button class="slideshow-control slideshow-toggle" type="button" aria-label="Pause slideshow">
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 12 7-12 7V5Z" />
+              </svg>
+            </button>
+            <button class="slideshow-control" type="button" aria-label="Next image">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
         <p class="hero-slogan">
           Give what you can, take what you need
@@ -114,41 +133,53 @@
     ];
     const slideLayers = document.querySelectorAll(".team-slide");
     const slideshowToggle = document.querySelector(".slideshow-toggle");
-    let currentSlide = 0;
+    const [previousSlideButton, , nextSlideButton] = document.querySelectorAll(".slideshow-control");
     let activeLayer = 0;
+    let requestedSlide = 0;
+    let slideRequest = 0;
     let slideshowTimer;
     let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function advanceSlideshow() {
-      const nextSlide = (currentSlide + 1) % teamSlides.length;
+    function showAdjacentSlide(direction) {
+      const nextSlide = (requestedSlide + direction + teamSlides.length) % teamSlides.length;
       const nextLayer = 1 - activeLayer;
       const incomingImage = slideLayers[nextLayer];
       const outgoingImage = slideLayers[activeLayer];
+      const request = ++slideRequest;
+      requestedSlide = nextSlide;
 
       incomingImage.onload = () => {
+        if (request !== slideRequest) {
+          return;
+        }
         incomingImage.alt = "Godspeed Racing team image";
         incomingImage.classList.add("is-active");
         incomingImage.setAttribute("aria-hidden", "false");
         outgoingImage.classList.remove("is-active");
         outgoingImage.setAttribute("aria-hidden", "true");
-        currentSlide = nextSlide;
         activeLayer = nextLayer;
+        requestedSlide = nextSlide;
       };
       incomingImage.onerror = () => {
-        console.error(`Unable to load team slideshow image: ${teamSlides[nextSlide]}`);
+        if (request === slideRequest) {
+          console.error(`Unable to load team slideshow image: ${teamSlides[nextSlide]}`);
+          requestedSlide = (nextSlide - direction + teamSlides.length) % teamSlides.length;
+        }
       };
       incomingImage.src = teamSlides[nextSlide];
     }
 
     function updateSlideshowTimer() {
       window.clearInterval(slideshowTimer);
-      slideshowToggle.textContent = isPaused ? "Play" : "Pause";
+      slideshowToggle.classList.toggle("is-paused", isPaused);
       slideshowToggle.setAttribute("aria-label", `${isPaused ? "Play" : "Pause"} slideshow`);
       if (!isPaused) {
-        slideshowTimer = window.setInterval(advanceSlideshow, 5000);
+        slideshowTimer = window.setInterval(() => showAdjacentSlide(1), 5000);
       }
     }
 
+    previousSlideButton.addEventListener("click", () => showAdjacentSlide(-1));
+    nextSlideButton.addEventListener("click", () => showAdjacentSlide(1));
     slideshowToggle.addEventListener("click", () => {
       isPaused = !isPaused;
       updateSlideshowTimer();
