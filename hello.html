@@ -178,8 +178,14 @@
       }
     }
 
-    previousSlideButton.addEventListener("click", () => showAdjacentSlide(-1));
-    nextSlideButton.addEventListener("click", () => showAdjacentSlide(1));
+    previousSlideButton.addEventListener("click", () => {
+      showAdjacentSlide(-1);
+      updateSlideshowTimer();
+    });
+    nextSlideButton.addEventListener("click", () => {
+      showAdjacentSlide(1);
+      updateSlideshowTimer();
+    });
     slideshowToggle.addEventListener("click", () => {
       isPaused = !isPaused;
       updateSlideshowTimer();

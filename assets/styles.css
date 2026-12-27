@@ -149,18 +149,17 @@ a {
 
 .slideshow-controls {
     position: absolute;
-    left: 50%;
+    left: 10px;
     bottom: 10px;
     display: flex;
     z-index: 1;
-    gap: 8px;
-    transform: translateX(-50%);
+    gap: 6px;
 }
 
 .slideshow-control {
     display: grid;
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border: 1px solid rgb(255 255 255 / 55%);
     border-radius: 2px;
     color: var(--white);
@@ -170,8 +169,8 @@ a {
 }
 
 .slideshow-control svg {
-    width: 19px;
-    height: 19px;
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
