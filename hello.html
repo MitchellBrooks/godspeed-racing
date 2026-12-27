@@ -7,6 +7,7 @@
   <meta name="description" content="Meet Godspeed Racing: our team, our riders, and the people behind the pace.">
   <title>Godspeed Racing — Built for the city. Driven to go further.</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/js/slideshow.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -121,77 +122,5 @@
     <p class="footer-mark">Godspeed<span>.</span> Racing</p>
     <p>Built for the city. Driven to go further.</p>
   </footer>
-  <script>
-    const teamSlides = [
-      "assets/img/splash_image.JPG",
-      "assets/img/team_splash_image.JPG",
-      "assets/img/team_splash_image_2.jpg",
-      "assets/img/team_splash_image_3.jpg",
-      "assets/img/team_splash_image_4.jpg",
-      "assets/img/team_splash_image_5.jpg",
-      "assets/img/team_splash_image_6.jpg"
-    ];
-    const slideLayers = document.querySelectorAll(".team-slide");
-    const slideshowToggle = document.querySelector(".slideshow-toggle");
-    const [previousSlideButton, , nextSlideButton] = document.querySelectorAll(".slideshow-control");
-    let activeLayer = 0;
-    let requestedSlide = 0;
-    let slideRequest = 0;
-    let slideshowTimer;
-    let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function showAdjacentSlide(direction) {
-      const nextSlide = (requestedSlide + direction + teamSlides.length) % teamSlides.length;
-      const nextLayer = 1 - activeLayer;
-      const incomingImage = slideLayers[nextLayer];
-      const outgoingImage = slideLayers[activeLayer];
-      const request = ++slideRequest;
-      requestedSlide = nextSlide;
-
-      incomingImage.onload = () => {
-        if (request !== slideRequest) {
-          return;
-        }
-        incomingImage.alt = "Godspeed Racing team image";
-        incomingImage.classList.add("is-active");
-        incomingImage.setAttribute("aria-hidden", "false");
-        outgoingImage.classList.remove("is-active");
-        outgoingImage.setAttribute("aria-hidden", "true");
-        activeLayer = nextLayer;
-        requestedSlide = nextSlide;
-      };
-      incomingImage.onerror = () => {
-        if (request === slideRequest) {
-          console.error(`Unable to load team slideshow image: ${teamSlides[nextSlide]}`);
-          requestedSlide = (nextSlide - direction + teamSlides.length) % teamSlides.length;
-        }
-      };
-      incomingImage.src = teamSlides[nextSlide];
-    }
-
-    function updateSlideshowTimer() {
-      window.clearInterval(slideshowTimer);
-      slideshowToggle.classList.toggle("is-paused", isPaused);
-      slideshowToggle.setAttribute("aria-label", `${isPaused ? "Play" : "Pause"} slideshow`);
-      if (!isPaused) {
-        slideshowTimer = window.setInterval(() => showAdjacentSlide(1), 5000);
-      }
-    }
-
-    previousSlideButton.addEventListener("click", () => {
-      showAdjacentSlide(-1);
-      updateSlideshowTimer();
-    });
-    nextSlideButton.addEventListener("click", () => {
-      showAdjacentSlide(1);
-      updateSlideshowTimer();
-    });
-    slideshowToggle.addEventListener("click", () => {
-      isPaused = !isPaused;
-      updateSlideshowTimer();
-    });
-
-    updateSlideshowTimer();
-  </script>
 </body>
 </html>
