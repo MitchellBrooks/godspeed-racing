@@ -21,12 +21,16 @@
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-content">
+        <h1 id="hero-title">Godspeed <span>Racing</span></h1>
+        <div class="team-slideshow" aria-label="Godspeed Racing team images">
+          <img class="team-slide is-active" src="assets/img/splash_image.JPG" alt="Godspeed Racing team">
+          <img class="team-slide" alt="" aria-hidden="true">
+          <button class="slideshow-toggle" type="button" aria-label="Pause slideshow">Pause</button>
+        </div>
         <p class="hero-slogan">
           Give what you can, take what you need
           <span>Race your fucking bike</span>
         </p>
-        <img class="team-splash" src="assets/img/splash_image.JPG" alt="The Godspeed Racing team">
-        <h1 id="hero-title">Godspeed <span>Racing</span></h1>
         <a class="hero-link" href="#team">Meet the team <span aria-hidden="true">↓</span></a>
       </div>
 
@@ -98,5 +102,59 @@
     <p class="footer-mark">Godspeed<span>.</span> Racing</p>
     <p>Built for the city. Driven to go further.</p>
   </footer>
+  <script>
+    const teamSlides = [
+      "assets/img/splash_image.JPG",
+      "assets/img/team_splash_image.JPG",
+      "assets/img/team_splash_image_2.jpg",
+      "assets/img/team_splash_image_3.jpg",
+      "assets/img/team_splash_image_4.jpg",
+      "assets/img/team_splash_image_5.jpg",
+      "assets/img/team_splash_image_6.jpg"
+    ];
+    const slideLayers = document.querySelectorAll(".team-slide");
+    const slideshowToggle = document.querySelector(".slideshow-toggle");
+    let currentSlide = 0;
+    let activeLayer = 0;
+    let slideshowTimer;
+    let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function advanceSlideshow() {
+      const nextSlide = (currentSlide + 1) % teamSlides.length;
+      const nextLayer = 1 - activeLayer;
+      const incomingImage = slideLayers[nextLayer];
+      const outgoingImage = slideLayers[activeLayer];
+
+      incomingImage.onload = () => {
+        incomingImage.alt = "Godspeed Racing team image";
+        incomingImage.classList.add("is-active");
+        incomingImage.setAttribute("aria-hidden", "false");
+        outgoingImage.classList.remove("is-active");
+        outgoingImage.setAttribute("aria-hidden", "true");
+        currentSlide = nextSlide;
+        activeLayer = nextLayer;
+      };
+      incomingImage.onerror = () => {
+        console.error(`Unable to load team slideshow image: ${teamSlides[nextSlide]}`);
+      };
+      incomingImage.src = teamSlides[nextSlide];
+    }
+
+    function updateSlideshowTimer() {
+      window.clearInterval(slideshowTimer);
+      slideshowToggle.textContent = isPaused ? "Play" : "Pause";
+      slideshowToggle.setAttribute("aria-label", `${isPaused ? "Play" : "Pause"} slideshow`);
+      if (!isPaused) {
+        slideshowTimer = window.setInterval(advanceSlideshow, 5000);
+      }
+    }
+
+    slideshowToggle.addEventListener("click", () => {
+      isPaused = !isPaused;
+      updateSlideshowTimer();
+    });
+
+    updateSlideshowTimer();
+  </script>
 </body>
 </html>
