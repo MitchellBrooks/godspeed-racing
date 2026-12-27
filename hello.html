@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="icon" href="assets/img/favicon.ico">
   <script src="assets/js/slideshow.js" defer></script>
+  <script src="assets/js/rider-card.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -85,43 +86,78 @@
         </div>
 
         <div class="rider-grid">
-          <article class="rider-card">
-            <img class="rider-photo" src="assets/img/miguel_rider.JPG" alt="Miguel, Godspeed Racing rider">
-            <div class="rider-details">
-              <p class="rider-number">Rider 01</p>
-              <h3>Miguel Washington</h3>
-              <p>Miguel is a passionate cyclist with a background in competitive racing. He's known for his aggressive riding style and unwavering dedication to the sport.</p>
-              <p>Disciplines: Road, Criterium</p>
-            </div>
-          </article>
+          <rider-card
+            rider-number="Rider 01"
+            rider-name="Miguel Washington"
+            photo="assets/img/miguel_rider.JPG"
+            photo-alt="Miguel, Godspeed Racing rider"
+            bio="Miguel is a passionate cyclist with a background in competitive racing. He's known for his aggressive riding style and unwavering dedication to the sport."
+            disciplines="Disciplines: Road, Criterium">
+          </rider-card>
 
-          <article class="rider-card">
-            <img class="rider-photo" src="assets/img/james_rider.JPG" alt="James, Godspeed Racing rider">
-            <div class="rider-details">
-              <p class="rider-number">Rider 02</p>
-              <h3>James Graham</h3>
-              <p>James is a skilled cyclist with experience in various racing disciplines. His strategic approach and consistent performance make him a valuable asset to the team.</p>
-              <p>Disciplines: Road, Criterium, Track</p>
-            </div>
-          </article>
+          <rider-card
+            rider-number="Rider 02"
+            rider-name="James Graham"
+            photo="assets/img/james_rider.JPG"
+            photo-alt="James, Godspeed Racing rider"
+            bio="James is a skilled cyclist with experience in various racing disciplines. His strategic approach and consistent performance make him a valuable asset to the team."
+            disciplines="Disciplines: Road, Criterium, Track">
+          </rider-card>
 
-          <article class="rider-card">
-            <img class="rider-photo" src="assets/img/kendal_rider.JPG" alt="Kendall, Godspeed Racing rider">
-            <div class="rider-details">
-              <p class="rider-number">Rider 03</p>
-              <h3>Kendal Kleinhenz</h3>
-              <p>Kendal is a rising star in the cycling world, known for his speed and agility on the track. His determination and work ethic set him apart from his peers.</p>
-              <p>Disciplines: Road</p>
-            </div>
-          </article>
+          <rider-card
+            rider-number="Rider 03"
+            rider-name="Kendal Kleinhenz"
+            photo="assets/img/kendal_rider.JPG"
+            photo-alt="Kendal, Godspeed Racing rider"
+            bio="Kendal is a rising star in the cycling world, known for his speed and agility on the track. His determination and work ethic set him apart from his peers."
+            disciplines="Disciplines: Road">
+          </rider-card>
+
+          <rider-card
+            rider-number="Rider 04"
+            rider-name="Mitch Brooks"
+            photo="assets/img/mitch_rider.JPG"
+            photo-alt="Mitch, Godspeed Racing rider"
+            bio="Mitch is a talented cyclist with a strong background in competitive racing. His versatility and commitment to excellence make him a key member of the team."
+            disciplines="Disciplines: Road, Criterium, Cyclocross">
+          </rider-card>
+
+          <rider-card
+            rider-number="Rider 05"
+            rider-name="Michael Russo"
+            photo="assets/img/russo_rider.JPG"
+            photo-alt="Russo, Godspeed Racing rider"
+            bio="Michael is a talented cyclist with a strong background in competitive racing. His versatility and commitment to excellence make him a key member of the team."
+            disciplines="Disciplines: Road, Criterium">
+          </rider-card>
+
+          <rider-card
+            rider-number="Rider 06"
+            rider-name="Cool J"
+            photo="assets/img/coolj_rider.JPG"
+            photo-alt="Russo, Godspeed Racing rider"
+            bio="Cool J is a talented cyclist with a strong background in competitive racing. His versatility and commitment to excellence make him a key member of the team."
+            disciplines="Disciplines: Road">
+          </rider-card>
         </div>
       </div>
     </section>
+
+    <template id="rider-card-template">
+      <article class="rider-card">
+        <img class="rider-photo" data-rider-photo>
+        <div class="rider-details">
+          <p class="rider-number" data-rider-number></p>
+          <h3 data-rider-name></h3>
+          <p data-rider-bio></p>
+          <p data-rider-disciplines></p>
+        </div>
+      </article>
+    </template>
   </main>
 
   <footer class="site-footer">
     <p class="footer-mark">Godspeed<span>.</span> Racing</p>
-    <p>Built for the city. Driven to go further.</p>
   </footer>
 </body>
 </html>

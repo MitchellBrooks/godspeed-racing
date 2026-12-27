@@ -341,6 +341,11 @@ h1 span {
     gap: 24px;
 }
 
+rider-card {
+    display: block;
+    min-width: 0;
+}
+
 .rider-card {
     min-width: 0;
     background: var(--white);
