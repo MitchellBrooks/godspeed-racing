@@ -114,31 +114,13 @@ a {
     text-transform: uppercase;
 }
 
-.logo-placeholder {
-    display: grid;
-    width: min(290px, 70vw);
-    aspect-ratio: 1;
+.team-splash {
+    display: block;
+    width: min(250px, 70vw);
+    aspect-ratio: 3 / 4;
     margin: 0 auto 32px;
-    border: 1px dashed #777;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 3%);
-    place-content: center;
-    gap: 12px;
-}
-
-.logo-placeholder svg {
-    width: 44px;
-    height: 44px;
-    margin: auto;
-    color: var(--pink);
-}
-
-.logo-placeholder span {
-    color: #c7c7c7;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    border-radius: 4px;
+    object-fit: cover;
 }
 
 h1 {
@@ -286,22 +268,13 @@ h1 span {
 }
 
 .rider-photo {
-    display: grid;
-    min-height: 300px;
+    display: block;
+    width: 100%;
+    height: 300px;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    color: #777;
-    background:
-    linear-gradient(145deg, transparent 49.8%, rgb(255 255 255 / 30%) 50%, transparent 50.2%),
-    linear-gradient(35deg, transparent 49.8%, rgb(255 255 255 / 24%) 50%, transparent 50.2%),
-    #e8e8e6;
-    place-items: center;
-}
-
-.rider-photo svg {
-    width: 66px;
-    height: 66px;
-    color: #a4a4a1;
+    object-fit: cover;
+    object-position: center top;
 }
 
 .rider-details {
@@ -402,7 +375,7 @@ h1 span {
     }
 
     .rider-photo {
-    min-height: 260px;
+    height: 260px;
     aspect-ratio: 16 / 10;
     }
 }
