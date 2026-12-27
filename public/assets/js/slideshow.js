@@ -5,7 +5,8 @@ const teamSlides = [
   "assets/img/team_splash_image_3.jpg",
   "assets/img/team_splash_image_4.jpg",
   "assets/img/team_splash_image_5.jpg",
-  "assets/img/team_splash_image_6.jpg"
+  "assets/img/team_splash_image_6.jpg",
+  "assets/img/team_splash_image_7.jpg"
 ];
 const slideLayers = document.querySelectorAll(".team-slide");
 const slideshowToggle = document.querySelector(".slideshow-toggle");
