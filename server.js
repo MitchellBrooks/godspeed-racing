@@ -16,9 +16,13 @@ app.get('/sponsors', (req, res) => {
   res.sendFile(path.join(__dirname, 'sponsors.html'));
 });
 
+app.get('/hello.html', (req, res) => {
+  res.redirect(301, '/');
+});
+
 // Route to serve the main HTML file
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'hello.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(PORT, () => {

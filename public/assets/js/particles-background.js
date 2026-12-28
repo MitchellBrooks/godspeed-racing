@@ -36,7 +36,7 @@ async function initializeParticlesBackground() {
           }
         },
         number: {
-          value: 38
+          value: 64
         },
         opacity: {
           value: 0.28
