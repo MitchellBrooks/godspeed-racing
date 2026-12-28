@@ -78,6 +78,18 @@ a {
     color: var(--pink);
 }
 
+.particle-background {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle-background canvas {
+    display: block;
+}
+
 .rides-hero {
     position: relative;
     display: grid;
