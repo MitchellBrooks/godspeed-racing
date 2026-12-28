@@ -5,7 +5,7 @@ class SiteHeader extends HTMLElement {
     this.innerHTML = `
       <a class="wordmark" href="/" aria-label="Godspeed Racing home">Godspeed<span>.</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/index.html" data-page="team">The team</a>
+        <a href="/" data-page="team">The team</a>
         <a href="/rides" data-page="rides">Group rides</a>
         <a href="/sponsors" data-page="sponsors">Sponsors</a>
       </nav>
