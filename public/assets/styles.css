@@ -280,6 +280,56 @@ group-ride {
     font-size: 1rem;
 }
 
+.sponsors-hero {
+    min-height: clamp(400px, 56vh, 620px);
+}
+
+.sponsors-section {
+    background: var(--white);
+}
+
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 24px;
+}
+
+.sponsor-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.sponsor-image-placeholder {
+    display: grid;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    background:
+    linear-gradient(35deg, transparent 49.8%, rgb(16 16 16 / 5%) 50%, transparent 50.2%),
+    linear-gradient(145deg, transparent 49.8%, rgb(16 16 16 / 5%) 50%, transparent 50.2%),
+    #e8e8e6;
+}
+
+.sponsor-image-placeholder span {
+    padding: 8px 12px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.sponsor-card h3 {
+    margin: 18px 0 2px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
 .hero {
     position: relative;
     display: grid;

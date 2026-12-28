@@ -12,6 +12,10 @@ app.get('/rides', (req, res) => {
   res.sendFile(path.join(__dirname, 'rides.html'));
 });
 
+app.get('/sponsors', (req, res) => {
+  res.sendFile(path.join(__dirname, 'sponsors.html'));
+});
+
 // Route to serve the main HTML file
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'hello.html'));
