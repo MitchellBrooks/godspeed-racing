@@ -23,7 +23,13 @@ class SiteFooter extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
       <p class="footer-mark">Godspeed<span>.</span> Racing</p>
-      <nav class="footer-socials" aria-label="Social links">
+      <nav class="footer-socials" aria-label="Contact links">
+        <a href="mailto:godspeedracing11@gmail.com" aria-label="Email Godspeed Racing">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
         <a href="https://www.instagram.com/god_speed_collective/" target="_blank" rel="noopener noreferrer" aria-label="Godspeed Collective on Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
