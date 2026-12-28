@@ -4,7 +4,8 @@
   "description": "Godspeed Racing static asset server",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1"
   },
   "dependencies": {
     "express": "^4.18.2"
