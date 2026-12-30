@@ -44,7 +44,7 @@ The Vercel configuration selects the **Other** framework preset, skips the build
 ## Changelog
 
 Add a dated subsection for each release, newest first. Use the package version for the release heading.
-To start a release, invoke `/increment-version major`, `/increment-version minor`, or `/increment-version patch`.
+To start a release, run `npm run version:increment -- major`, `npm run version:increment -- minor`, or `npm run version:increment -- patch`.
 
 ### [Unreleased]
 

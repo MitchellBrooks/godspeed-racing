@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "version:increment": "node scripts/increment-version.js",
     "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1"
   },
   "dependencies": {
