@@ -48,10 +48,16 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 
 ### [Unreleased]
 
+### Features I'd like to add to this project
+
+- Other group ride catalogue including links to original group's socials, day of week, status indicator (confirmed active, off season, rained out indicator)
+- Route library. List Strava routes we endorse that aren't group rides such as blunk loop, doolittle O&B, earn your ice cream, 111 o&B, many other routes. add a description for each
+
 ### [1.0.4] - 2026-12-30
 
 - Automated versioning
 - Improve SEO
+- Adjust Russo bio
 
 ### [Released]
 
