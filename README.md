@@ -50,7 +50,8 @@ To start a release, invoke `/increment-version major`, `/increment-version minor
 
 ### [1.0.4] - 2026-12-30
 
-- TBD
+- Automated versioning
+- Improve SEO
 
 ### [Released]
 
