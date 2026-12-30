@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
-$sourceDirectory = Join-Path $repositoryRoot 'private\images'
+$sourceDirectory = Join-Path $repositoryRoot 'private\assets\img'
 $outputDirectory = Join-Path $repositoryRoot 'public\assets\img\web'
 
 if (-not (Test-Path -LiteralPath $sourceDirectory -PathType Container)) {
