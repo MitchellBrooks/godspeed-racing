@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
-$sourceDirectory = Join-Path $repositoryRoot 'public\assets\img'
-$outputDirectory = Join-Path $sourceDirectory 'web'
+$sourceDirectory = Join-Path $repositoryRoot 'private\images'
+$outputDirectory = Join-Path $repositoryRoot 'public\assets\img\web'
 
 if (-not (Test-Path -LiteralPath $sourceDirectory -PathType Container)) {
   throw "Image source directory not found: $sourceDirectory"

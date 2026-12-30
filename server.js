@@ -3,17 +3,16 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const publicDirectory = path.join(__dirname, 'public');
 
-// Serve public assets locally, matching Vercel's public directory behavior
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(publicDirectory));
 
 app.get('/rides', (req, res) => {
-  res.sendFile(path.join(__dirname, 'rides.html'));
+  res.sendFile(path.join(publicDirectory, 'rides.html'));
 });
 
 app.get('/sponsors', (req, res) => {
-  res.sendFile(path.join(__dirname, 'sponsors.html'));
+  res.sendFile(path.join(publicDirectory, 'sponsors.html'));
 });
 
 app.get('/hello.html', (req, res) => {
@@ -22,7 +21,7 @@ app.get('/hello.html', (req, res) => {
 
 // Route to serve the main HTML file
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(publicDirectory, 'index.html'));
 });
 
 app.listen(PORT, () => {
