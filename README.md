@@ -52,6 +52,7 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 
 - Other group ride catalogue including links to original group's socials, day of week, status indicator (confirmed active, off season, rained out indicator)
 - Route library. List Strava routes we endorse that aren't group rides such as blunk loop, doolittle O&B, earn your ice cream, 111 o&B, many other routes. add a description for each
+- Live tracking. This one is complex and low cost/benefit at the moment. Imagine a way to report live location from one or more captains of the team to allow jump ins and live race tracking. This is complex and would require backend development but could be a really cool feature. 
 
 ### [1.0.4] - 2026-12-30
 
