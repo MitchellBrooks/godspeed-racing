@@ -1,6 +1,6 @@
 {
   "name": "godspeed-racing",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Godspeed Racing static asset server",
   "main": "server.js",
   "scripts": {

@@ -48,12 +48,16 @@ To start a release, invoke `/increment-version major`, `/increment-version minor
 
 ### [Unreleased]
 
+### [1.0.4] - 2026-12-30
+
+- TBD
+
+### [Released]
+
 ### [1.0.3] - 2026-12-30
 
 - Switch the shared header to the white/black Godspeed Racing logo.
 - Reduce the logo size on smaller screens and prevent navigation labels from wrapping.
-
-### [Released]
 
 ### [1.0.2] - 2026-12-29
 
