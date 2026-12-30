@@ -45,18 +45,14 @@ The Vercel configuration selects the **Other** framework preset, skips the build
 
 Add a dated subsection for each release, newest first. Use the package version for the release heading.
 
-### [Released]
-
-### [1.0.0] - 2026-12-27
-
-- Initial deployment to Vercel
-
-### [1.0.1] - 2026-12-29
-
-- Changelog tracking started
-- Move files for clients to /public/ and everything elsewhere
-
 ### [Unreleased]
+
+### [1.0.3] - 2026-12-30
+
+- Switch the shared header to the white/black Godspeed Racing logo.
+- Reduce the logo size on smaller screens and prevent navigation labels from wrapping.
+
+### [Released]
 
 ### [1.0.2] - 2026-12-29
 
@@ -64,3 +60,12 @@ Add a dated subsection for each release, newest first. Use the package version f
 - Change headers on /rides and /sponsors to be standard
 - Add logo to top left
 - Add hidden/sticky header to main page
+
+### [1.0.1] - 2026-12-29
+
+- Changelog tracking started
+- Move files for clients to /public/ and everything elsewhere
+
+### [1.0.0] - 2026-12-27
+
+- Initial deployment to Vercel

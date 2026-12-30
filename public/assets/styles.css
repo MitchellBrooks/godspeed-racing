@@ -83,6 +83,7 @@ a {
     text-decoration: none;
     text-transform: uppercase;
     transition: color 160ms ease;
+    white-space: nowrap;
 }
 
 .site-nav a:hover,
@@ -751,6 +752,10 @@ rider-card {
 @media (max-width: 720px) {
     .site-header {
     padding: 22px 24px;
+    }
+
+    .site-logo {
+    width: 120px;
     }
 
     .site-nav {
