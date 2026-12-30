@@ -60,5 +60,5 @@ Add a dated subsection for each release, newest first. Use the package version f
 
 ### [1.0.2] - 2026-12-29
 
-- Update rehive logo
+- Update rehive, bbc, shifty logo
 - Change headers on /rides and /sponsors to be standard
