@@ -20,11 +20,11 @@ if (-not (Test-Path -LiteralPath $sourceDirectory -PathType Container)) {
 
 $sourceFiles = @(
   Get-ChildItem -LiteralPath $sourceDirectory -File |
-    Where-Object { $_.Extension -match '^\.(jpg|jpeg)$' }
+    Where-Object { $_.Extension -match '^\.(jpg|jpeg|png)$' }
 )
 
 if ($sourceFiles.Count -eq 0) {
-  throw "No JPEG source images found in $sourceDirectory"
+  throw "No JPEG or PNG source images found in $sourceDirectory"
 }
 
 $baseNames = @{}
@@ -71,7 +71,9 @@ $results = foreach ($sourceFile in $sourceFiles) {
     $scale = [Math]::Min(1.0, $MaxDimension / [double]$longEdge)
     $width = [Math]::Max(1, [int][Math]::Round($source.Width * $scale))
     $height = [Math]::Max(1, [int][Math]::Round($source.Height * $scale))
-    $outputName = $sourceFile.BaseName + '.jpg'
+    $isPng = $sourceFile.Extension -ieq '.png'
+    $outputExtension = if ($isPng) { '.png' } else { '.jpg' }
+    $outputName = $sourceFile.BaseName + $outputExtension
     $outputPath = Join-Path $outputDirectory $outputName
 
     if ($scale -eq 1.0) {
@@ -79,25 +81,38 @@ $results = foreach ($sourceFile in $sourceFiles) {
       $source = $null
       Copy-Item -LiteralPath $sourceFile.FullName -Destination $outputPath -Force
     } else {
+      $pixelFormat = if ($isPng) {
+        [System.Drawing.Imaging.PixelFormat]::Format32bppArgb
+      } else {
+        [System.Drawing.Imaging.PixelFormat]::Format24bppRgb
+      }
       $bitmap = New-Object System.Drawing.Bitmap(
         $width,
         $height,
-        [System.Drawing.Imaging.PixelFormat]::Format24bppRgb
+        $pixelFormat
       )
       $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-      $graphics.Clear([System.Drawing.Color]::White)
+      if ($isPng) {
+        $graphics.Clear([System.Drawing.Color]::Transparent)
+      } else {
+        $graphics.Clear([System.Drawing.Color]::White)
+      }
       $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
       $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
       $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
       $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
       $graphics.DrawImage($source, 0, 0, $width, $height)
 
-      $encoderParameters = New-Object System.Drawing.Imaging.EncoderParameters(1)
-      $encoderParameters.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter(
-        [System.Drawing.Imaging.Encoder]::Quality,
-        [long]$Quality
-      )
-      $bitmap.Save($outputPath, $jpegEncoder, $encoderParameters)
+      if ($isPng) {
+        $bitmap.Save($outputPath, [System.Drawing.Imaging.ImageFormat]::Png)
+      } else {
+        $encoderParameters = New-Object System.Drawing.Imaging.EncoderParameters(1)
+        $encoderParameters.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter(
+          [System.Drawing.Imaging.Encoder]::Quality,
+          [long]$Quality
+        )
+        $bitmap.Save($outputPath, $jpegEncoder, $encoderParameters)
+      }
     }
 
     [PSCustomObject]@{
