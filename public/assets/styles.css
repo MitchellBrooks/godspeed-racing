@@ -90,7 +90,7 @@ a {
     display: block;
 }
 
-.rides-hero {
+.page-hero {
     position: relative;
     display: grid;
     min-height: clamp(440px, 62vh, 700px);
@@ -103,7 +103,7 @@ a {
     text-align: center;
 }
 
-.rides-hero::after {
+.page-hero::after {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -114,7 +114,7 @@ a {
     pointer-events: none;
 }
 
-.rides-hero-content {
+.page-hero-content {
     position: relative;
     z-index: 1;
     width: min(100%, 1000px);
@@ -130,15 +130,15 @@ a {
     text-transform: uppercase;
 }
 
-.rides-hero h1 {
+.page-hero h1 {
     margin-top: 18px;
 }
 
-.rides-hero h1 span {
+.page-hero h1 span {
     color: var(--pink);
 }
 
-.rides-hero-copy {
+.page-hero-copy {
     max-width: 590px;
     margin: 22px auto 0;
     color: #c2c2c2;
@@ -290,10 +290,6 @@ group-ride {
 .ride-strava-link span {
     color: var(--pink);
     font-size: 1rem;
-}
-
-.sponsors-hero {
-    min-height: clamp(400px, 56vh, 620px);
 }
 
 .sponsors-section {

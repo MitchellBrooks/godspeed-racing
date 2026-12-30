@@ -39,7 +39,7 @@ npm run images:optimize -- -MaxDimension 1200 -Quality 90
 
 ## Deployment
 
-The Vercel configuration publishes `public/` and enables clean URLs, so pages such as `rides.html` are available at `/rides`. `.vercelignore` excludes `private/`.
+The Vercel configuration selects the **Other** framework preset, skips the build command, and publishes `public/` directly. Clean URLs make pages such as `rides.html` available at `/rides`. `.vercelignore` excludes `private/`.
 
 ## Changelog
 
@@ -51,9 +51,13 @@ Add a dated subsection for each release, newest first. Use the package version f
 
 - Initial deployment to Vercel
 
-### [Unreleased]
-
 ### [1.0.1] - 2026-12-29
 
 - Changelog tracking started
 - Move files for clients to /public/ and everything elsewhere
+
+### [Unreleased]
+
+### [1.0.2] - 2026-12-29
+
+- TBD
