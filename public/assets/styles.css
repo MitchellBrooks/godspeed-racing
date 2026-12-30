@@ -309,6 +309,189 @@ group-ride {
     font-size: 1rem;
 }
 
+.area-rides-divider {
+    width: min(calc(100% - 48px), var(--content-width));
+    height: 2px;
+    margin: 0 auto;
+    border: 0;
+    background: linear-gradient(90deg, var(--pink), var(--line) 45%, var(--line));
+}
+
+.area-rides-directory {
+    background: var(--white);
+}
+
+.area-ride-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+}
+
+.area-rides-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 28px;
+    border: 1px dashed #c9c9c5;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+area-group-ride {
+    display: block;
+    min-width: 0;
+}
+
+.area-ride-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.area-ride-card-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 24px 0;
+}
+
+.area-ride-team {
+    margin: 0 0 8px;
+    color: var(--pink);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.area-ride-card h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.area-ride-distance {
+    flex: 0 0 auto;
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.area-ride-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px 0;
+}
+
+.area-ride-meta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.area-ride-status {
+    display: inline-flex;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    color: #555;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.area-ride-status--active {
+    border-color: #9dc5a6;
+    color: #28643a;
+    background: #e7f2e9;
+}
+
+.area-ride-status--off-season,
+.area-ride-status--needs-confirmation {
+    color: #665418;
+    background: #f5efd9;
+}
+
+.area-ride-status--rained-out {
+    border-color: #b8c5d5;
+    color: #38536f;
+    background: #e8eef5;
+}
+
+.area-ride-description {
+    margin: 14px 24px 20px;
+    color: #5d5d5b;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+gpx-route-map {
+    display: block;
+}
+
+.area-ride-map {
+    display: grid;
+    min-height: 220px;
+    align-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 24px;
+    background:
+    linear-gradient(35deg, transparent 49.8%, rgb(16 16 16 / 5%) 50%, transparent 50.2%),
+    linear-gradient(145deg, transparent 49.8%, rgb(16 16 16 / 5%) 50%, transparent 50.2%),
+    #e8e8e6;
+    text-align: center;
+}
+
+.area-ride-map p {
+    max-width: 260px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.area-ride-map .area-ride-map-label {
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.area-ride-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 24px 24px;
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration-color: var(--pink);
+    text-transform: uppercase;
+    text-underline-offset: 5px;
+}
+
+.area-ride-social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.area-ride-social-link:hover,
+.area-ride-social-link:focus-visible {
+    color: var(--pink);
+}
+
 .sponsors-section {
     background: var(--white);
 }
