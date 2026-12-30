@@ -1,0 +1,59 @@
+# Godspeed Racing
+
+The Godspeed Racing website: a lightweight, static HTML/CSS/JavaScript site with a small Express server for local development.
+
+## Pages
+
+- `/` - team homepage
+- `/rides` - group rides and Strava route embeds
+- `/sponsors` - team sponsors
+
+Shared navigation, footer, and contact links are defined in `public/assets/js/site-shell.js`. Public website files and assets live under `public/`.
+
+## Run locally
+
+Requires Node.js and npm.
+
+```sh
+npm install
+npm start
+```
+
+Open <http://localhost:3000>. Set the `PORT` environment variable to use a different port.
+
+## Images
+
+Original JPEGs are kept in `private/images/`; the site uses optimized derivatives in `public/assets/img/web/`. Private originals are excluded from Vercel deployments.
+
+To regenerate the web images on Windows with PowerShell:
+
+```sh
+npm run images:optimize
+```
+
+The script caps the long edge at 1600 pixels and saves JPEGs at quality 92 by default. You can override either value:
+
+```powershell
+npm run images:optimize -- -MaxDimension 1200 -Quality 90
+```
+
+## Deployment
+
+The Vercel configuration publishes `public/` and enables clean URLs, so pages such as `rides.html` are available at `/rides`. `.vercelignore` excludes `private/`.
+
+## Changelog
+
+Add a dated subsection for each release, newest first. Use the package version for the release heading.
+
+### [Released]
+
+### [1.0.0] - 2026-12-27
+
+- Initial deployment to Vercel
+
+### [Unreleased]
+
+### [1.0.1] - 2026-12-29
+
+- Changelog tracking started
+- Move files for clients to /public/ and everything elsewhere
