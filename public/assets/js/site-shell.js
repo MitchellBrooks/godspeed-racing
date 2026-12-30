@@ -18,6 +18,20 @@ class SiteHeader extends HTMLElement {
         link.setAttribute("aria-current", "page");
       }
     }
+
+    if (activePage === "team") {
+      this.updateScrollVisibility = () => {
+        this.toggleAttribute("data-scroll-visible", window.scrollY > window.innerHeight * 0.25);
+      };
+      window.addEventListener("scroll", this.updateScrollVisibility, { passive: true });
+      this.updateScrollVisibility();
+    }
+  }
+
+  disconnectedCallback() {
+    if (this.updateScrollVisibility) {
+      window.removeEventListener("scroll", this.updateScrollVisibility);
+    }
   }
 }
 

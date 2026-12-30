@@ -62,4 +62,4 @@ Add a dated subsection for each release, newest first. Use the package version f
 
 - Update rehive, bbc, shifty logo
 - Change headers on /rides and /sponsors to be standard
--
+- Add logo to top left

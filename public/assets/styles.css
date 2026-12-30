@@ -43,6 +43,23 @@ a {
     color: var(--white);
 }
 
+.site-header[data-scroll-reveal] {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.site-header[data-scroll-reveal][data-scroll-visible],
+.site-header[data-scroll-reveal]:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    background: rgb(16 16 16 / 94%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
 .wordmark {
     display: block;
     line-height: 0;
@@ -822,5 +839,9 @@ rider-card {
 @media (prefers-reduced-motion: reduce) {
     html {
     scroll-behavior: auto;
+    }
+
+    .site-header[data-scroll-reveal] {
+    transition: none;
     }
 }
