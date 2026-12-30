@@ -3,7 +3,9 @@ class SiteHeader extends HTMLElement {
     const activePage = this.getAttribute("active-page");
 
     this.innerHTML = `
-      <a class="wordmark" href="/" aria-label="Godspeed Racing home">Godspeed<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="Godspeed Racing home">
+        <img class="site-logo" src="assets/img/web/godspeedracing_whitepink_logo.png" alt="Godspeed Racing">
+      </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="/" data-page="team">The team</a>
         <a href="/rides" data-page="rides">Group rides</a>
@@ -15,6 +17,20 @@ class SiteHeader extends HTMLElement {
       if (link.dataset.page === activePage) {
         link.setAttribute("aria-current", "page");
       }
+    }
+
+    if (activePage === "team") {
+      this.updateScrollVisibility = () => {
+        this.toggleAttribute("data-scroll-visible", window.scrollY > window.innerHeight * 0.25);
+      };
+      window.addEventListener("scroll", this.updateScrollVisibility, { passive: true });
+      this.updateScrollVisibility();
+    }
+  }
+
+  disconnectedCallback() {
+    if (this.updateScrollVisibility) {
+      window.removeEventListener("scroll", this.updateScrollVisibility);
     }
   }
 }
