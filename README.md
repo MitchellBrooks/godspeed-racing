@@ -47,6 +47,9 @@ Add a dated subsection for each release, newest first. Use the package version f
 
 ### [Unreleased]
 
+- Switch the shared header to the white/black Godspeed Racing logo.
+- Reduce the logo size on smaller screens and prevent navigation labels from wrapping.
+
 ### [Released]
 
 ### [1.0.2] - 2026-12-29
