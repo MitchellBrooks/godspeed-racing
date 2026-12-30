@@ -44,15 +44,14 @@ a {
 }
 
 .wordmark {
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.18em;
-    text-decoration: none;
-    text-transform: uppercase;
+    display: block;
+    line-height: 0;
 }
 
-.wordmark span {
-    color: var(--pink);
+.site-logo {
+    display: block;
+    width: 170px;
+    height: auto;
 }
 
 .site-nav {
