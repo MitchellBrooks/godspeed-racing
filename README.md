@@ -64,6 +64,10 @@ npm run gpx:previews
 
 The command sanitizes each full-density source in place, preserves route points and elevation, simplifies the geometry with a 5-meter tolerance, then writes a sanitized `*_preview.gpx` to `public/assets/gpx/`. It does not create backups.
 
+## Route library prototype
+
+On `/area-rides`, select the Lunch Ride SVG thumbnail to load its low-density GPX into a Leaflet map with pan/zoom, start and finish markers, scale, route distance, and a fit-to-route control. The selected card spans the grid; other cards reflow below it, while mobile uses a single-column layout. Leaflet loads on demand. The second route card is a placeholder until another sanitized GPX preview and SVG thumbnail are available.
+
 ## Sanitize GPX files
 
 Run the sanitizer on every `.gpx` file under both `private/assets/gpx/` and `public/assets/gpx/`:
@@ -90,6 +94,7 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 ### [Unreleased]
 
 - Add a separate area group ride catalogue with reusable cards, status examples, and prioritized Instagram, Discord, or website links.
+- Add a route-library prototype with click-to-open SVG previews and a responsive Leaflet map.
 - Add scripts for generating sanitized low-density GPX previews and SVG route thumbnails.
 - Add an in-place GPX sanitizer for timestamps, sensor fields, and personal metadata.
 
