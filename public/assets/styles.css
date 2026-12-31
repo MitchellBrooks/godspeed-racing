@@ -350,6 +350,11 @@ group-ride {
     grid-column: 1 / -1;
 }
 
+.route-library-card.is-expanded .route-library-thumbnail,
+.route-library-card.is-expanded .route-library-placeholder-art {
+    display: none;
+}
+
 .route-library-trigger {
     display: flex;
     width: 100%;
@@ -458,6 +463,45 @@ group-ride {
     color: #5d5d5b;
     font-size: 0.82rem;
     line-height: 1.6;
+}
+
+.route-library-toggle-copy {
+    display: none;
+    color: var(--pink);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.route-library-card.is-expanded .route-library-card-copy {
+    display: grid;
+    min-height: 0;
+    grid-template:
+        "kicker action" auto
+        "title action" auto
+        / minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 14px 22px;
+}
+
+.route-library-card.is-expanded .route-library-kicker {
+    grid-area: kicker;
+}
+
+.route-library-card.is-expanded .route-library-card-title {
+    grid-area: title;
+}
+
+.route-library-card.is-expanded .route-library-card-description {
+    display: none;
+}
+
+.route-library-card.is-expanded .route-library-toggle-copy {
+    display: block;
+    grid-area: action;
+    justify-self: end;
 }
 
 .route-library-detail {
@@ -1300,6 +1344,19 @@ rider-card {
 
     .route-library-detail {
     padding: 16px;
+    }
+
+    .route-library-card.is-expanded .route-library-card-copy {
+    grid-template:
+        "kicker action" auto
+        "title action" auto
+        / minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 12px;
+    }
+
+    .route-library-toggle-copy {
+    font-size: 0.58rem;
     }
 
     .route-map-toolbar {

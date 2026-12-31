@@ -204,8 +204,14 @@ if (routeLibrary) {
         routeCard.classList.toggle("is-expanded", isExpanded);
         routeCard.querySelector("[data-route-toggle]").setAttribute("aria-expanded", String(isExpanded));
         routeCard.querySelector("[data-route-detail]").hidden = !isExpanded;
-        const actionLabel = routeCard.querySelector("[data-route-action-label]");
-        if (actionLabel) actionLabel.textContent = isExpanded ? "Close route" : "Open route";
+        const toggleCopy = routeCard.querySelector("[data-route-toggle-copy]");
+        if (toggleCopy) {
+          toggleCopy.textContent = isExpanded
+            ? "Close"
+            : routeCard.dataset.gpxUrl
+              ? "Open map"
+              : "View placeholder";
+        }
       });
 
       if (activeRouteCard && activeRouteCard.dataset.gpxUrl) {
