@@ -1,6 +1,8 @@
 # GPX file options for route maps
 
-Notes on exporting and editing cycling routes for use in the Godspeed Racing website. No site implementation is specified here.
+Notes on exporting, editing, and preparing cycling routes for the Godspeed Racing website.
+
+The current storage and processing decisions are documented in [Asset storage conventions](./asset-storage-conventions.md): keep full-density sanitized GPX in `private/`, publish low-density sanitized previews and SVG thumbnails under `public/`, and generate SVGs from previews only.
 
 ## Recommended workflow
 

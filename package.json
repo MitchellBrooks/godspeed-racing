@@ -7,9 +7,16 @@
     "start": "node server.js",
     "version:increment": "node scripts/increment-version.js",
     "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1",
-    "routes:thumbnails": "node scripts/generate-route-thumbnails.js"
+    "routes:thumbnails": "node scripts/generate-route-thumbnails.js",
+    "gpx:previews": "node scripts/generate-gpx-previews.js",
+    "gpx:sanitize": "node scripts/sanitize-gpx.js",
+    "test:gpx:sanitize": "node --test scripts/sanitize-gpx.test.js",
+    "test:gpx:previews": "node --test scripts/generate-gpx-previews.test.js"
   },
   "dependencies": {
     "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.9.12"
   }
 }

@@ -10,8 +10,12 @@ const padding = 30;
 const simplificationTolerance = 1.1;
 
 function usage() {
-  console.error("Usage: npm run routes:thumbnails -- [input.gpx|input-directory] [output-directory]");
+  console.error("Usage: npm run routes:thumbnails -- [preview.gpx|preview-directory] [output-directory]");
   process.exit(1);
+}
+
+function isPreviewFile(filePath) {
+  return /_preview\.gpx$/i.test(filePath);
 }
 
 function listGpxFiles(inputPath) {
@@ -23,6 +27,9 @@ function listGpxFiles(inputPath) {
   if (stats.isFile()) {
     if (path.extname(inputPath).toLowerCase() !== ".gpx") {
       throw new Error(`Input file must have a .gpx extension: ${inputPath}`);
+    }
+    if (!isPreviewFile(inputPath)) {
+      throw new Error("SVG thumbnails must be generated from a low-density *_preview.gpx file.");
     }
     return [inputPath];
   }
@@ -37,7 +44,9 @@ function listGpxFiles(inputPath) {
       const entryPath = path.join(directory, entry.name);
       if (entry.isDirectory()) {
         visit(entryPath);
-      } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === ".gpx") {
+      } else if (entry.isFile()
+        && path.extname(entry.name).toLowerCase() === ".gpx"
+        && isPreviewFile(entry.name)) {
         files.push(entryPath);
       }
     }
@@ -45,19 +54,6 @@ function listGpxFiles(inputPath) {
 
   visit(inputPath);
   return files.sort((first, second) => first.localeCompare(second));
-}
-
-function preferPreviewFiles(files) {
-  const originalsWithPreviews = new Set(
-    files
-      .filter((filePath) => /_preview\.gpx$/i.test(filePath))
-      .map((filePath) => path.resolve(
-        path.dirname(filePath),
-        `${path.parse(filePath).name.replace(/_preview$/i, "")}.gpx`,
-      ).toLowerCase()),
-  );
-
-  return files.filter((filePath) => !originalsWithPreviews.has(path.resolve(filePath).toLowerCase()));
 }
 
 function readPoints(xml, tagName) {
@@ -71,10 +67,12 @@ function readPoints(xml, tagName) {
       attributes.set(attributeMatch[1].toLowerCase(), attributeMatch[2] ?? attributeMatch[3]);
     }
 
-    const latitude = Number(attributes.get("lat"));
-    const longitude = Number(attributes.get("lon"));
-    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90
-      || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    const latitudeText = attributes.get("lat");
+    const longitudeText = attributes.get("lon");
+    const latitude = Number(latitudeText);
+    const longitude = Number(longitudeText);
+    if (!latitudeText || !Number.isFinite(latitude) || latitude < -90 || latitude > 90
+      || !longitudeText || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
       throw new Error(`Found an invalid ${tagName} latitude/longitude pair.`);
     }
     points.push({ latitude, longitude });
@@ -239,12 +237,9 @@ function main() {
 
   const inputPath = path.resolve(args[0] || defaultInput);
   const outputDirectory = path.resolve(args[1] || defaultOutput);
-  let files = listGpxFiles(inputPath);
-  if (fs.statSync(inputPath).isDirectory()) {
-    files = preferPreviewFiles(files);
-  }
+  const files = listGpxFiles(inputPath);
   if (files.length === 0) {
-    throw new Error(`No .gpx files found in ${inputPath}`);
+    throw new Error(`No low-density *_preview.gpx files found in ${inputPath}`);
   }
 
   const outputNames = new Set();

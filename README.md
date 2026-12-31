@@ -40,20 +40,43 @@ npm run images:optimize -- -MaxDimension 1200 -Quality 90
 
 ## Route thumbnails
 
-Generate simplified SVG thumbnails for every GPX file under `public/assets/gpx/`:
+Generate SVG thumbnails from low-density GPX preview files under `public/assets/gpx/`:
 
 ```sh
 npm run routes:thumbnails
 ```
 
-SVGs are written to `public/assets/img/routes/`. When scanning a directory, a `name_preview.gpx` file takes precedence over its matching `name.gpx`. You can pass a GPX file or a different input directory, followed by an optional output directory:
+SVGs are written to `public/assets/img/routes/`. The command accepts only `*_preview.gpx` inputs; it does not generate thumbnails from full-density GPX files.
 
 ```sh
 npm run routes:thumbnails -- public/assets/gpx/Lunch_Ride_preview.gpx
-npm run routes:thumbnails -- path/to/gpx-files path/to/output
 ```
 
-The thumbnails retain only route geometry, simplify it to fit the image, and omit timestamps and sensor data. The route itself can still reveal locations, so only generate thumbnails for routes you intend to publish.
+The SVG line is further simplified to fit the image. Route coordinates can still reveal locations, so only publish routes intended to be public.
+
+## GPX previews
+
+Keep full-density GPX sources in `private/assets/gpx/`. Generate sanitized, low-density previews in `public/assets/gpx/` with:
+
+```sh
+npm run gpx:previews
+```
+
+The command sanitizes each full-density source in place, preserves route points and elevation, simplifies the geometry with a 5-meter tolerance, then writes a sanitized `*_preview.gpx` to `public/assets/gpx/`. It does not create backups.
+
+## Sanitize GPX files
+
+Run the sanitizer on every `.gpx` file under both `private/assets/gpx/` and `public/assets/gpx/`:
+
+```sh
+npm run gpx:sanitize
+```
+
+It overwrites those files in place **without backups**. It keeps track/route coordinates and valid elevations, while removing metadata, waypoints, names, timestamps, links, and extensions such as heart rate, cadence, and power. The route geometry remains and may reveal locations; filenames are unchanged. Full-density sources in `private/` are excluded from Vercel deployment, but check Git tracking separately.
+
+The user's decision is to strip sensor and user data from both full-density and low-density GPX files because the website does not need it. See [context/asset-storage-conventions.md](context/asset-storage-conventions.md) for the complete source/derivative workflow.
+
+Run focused tests with `npm run test:gpx:sanitize` and `npm run test:gpx:previews`.
 
 ## Deployment
 
@@ -68,7 +91,8 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 
 - Add a separate area group ride catalogue with reusable cards, status examples, and prioritized Instagram, Discord, or website links.
 - Add interactive Leaflet and MapLibre GPX map demos with a sanitized route preview.
-- Add a script for generating SVG route thumbnails from GPX files.
+- Add scripts for generating sanitized low-density GPX previews and SVG route thumbnails.
+- Add an in-place GPX sanitizer for timestamps, sensor fields, and personal metadata.
 
 ### Features I'd like to add to this project
 
