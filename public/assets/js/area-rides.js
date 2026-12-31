@@ -14,10 +14,12 @@ areaRideTemplate.innerHTML = `
     </div>
     <p class="area-ride-description" data-ride-description></p>
     <gpx-route-map></gpx-route-map>
-    <a class="area-ride-social-link" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>
-      <span data-social-label></span>
-    </a>
+    <div class="area-ride-card-footer">
+      <a class="area-ride-social-link" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>
+        <span data-social-label></span>
+      </a>
+    </div>
   </article>
 `;
 
