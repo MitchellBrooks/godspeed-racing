@@ -15,6 +15,7 @@
   <script src="assets/js/site-shell.js" defer></script>
   <script src="assets/js/area-rides.js" defer></script>
   <script src="assets/js/gpx-map-demos.js" defer></script>
+  <script src="assets/js/gpx-density-preview.js" defer></script>
   <script src="assets/js/vendor/tsparticles.engine.min.js" defer></script>
   <script src="assets/js/vendor/tsparticles.slim.bundle.min.js" defer></script>
   <script src="assets/js/particles-background.js" defer></script>
@@ -117,8 +118,25 @@
         <p class="gpx-demo-privacy">
           The preview keeps route coordinates and elevation, but strips timestamps and sensor data. The route itself can still reveal locations.
           Leaflet uses OpenStreetMap tiles; MapLibre uses CARTO vector tiles. Map providers receive requests for the areas viewed.
-          Before publishing this page, move the original 4.8 MB <code>Lunch_Ride.gpx</code> out of <code>public/</code> if it should not be downloadable.
+          Full-density GPX stays in <code>private/</code>; the local-only density comparison below does not appear on the deployed site.
         </p>
+      </div>
+    </section>
+
+    <section class="section gpx-density-test-section" id="gpx-density-test" aria-labelledby="gpx-density-test-title" hidden>
+      <div class="section-inner">
+        <div class="ride-groups-heading">
+          <div>
+            <p class="section-label">Local test playground</p>
+            <h2 id="gpx-density-test-title">Full-density vs. preview GPX</h2>
+          </div>
+          <p>Compare both point densities in Leaflet. This test-only view is available from the local development server and is not deployed.</p>
+        </div>
+        <iframe
+          class="gpx-density-test-frame"
+          title="Side-by-side Leaflet comparison of full-density and low-density GPX routes"
+          loading="lazy">
+        </iframe>
       </div>
     </section>
 

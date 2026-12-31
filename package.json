@@ -10,6 +10,7 @@
     "routes:thumbnails": "node scripts/generate-route-thumbnails.js",
     "gpx:previews": "node scripts/generate-gpx-previews.js",
     "gpx:sanitize": "node scripts/sanitize-gpx.js",
+    "gpx:compare": "node scripts/compare-gpx-density.js",
     "test:gpx:sanitize": "node --test scripts/sanitize-gpx.test.js",
     "test:gpx:previews": "node --test scripts/generate-gpx-previews.test.js"
   },

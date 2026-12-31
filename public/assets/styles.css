@@ -520,6 +520,18 @@ gpx-route-map {
     background: var(--paper);
 }
 
+.gpx-density-test-section {
+    background: var(--white);
+}
+
+.gpx-density-test-frame {
+    display: block;
+    width: 100%;
+    height: 860px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
 .gpx-demo-loader {
     display: flex;
     align-items: center;
@@ -1265,6 +1277,10 @@ rider-card {
 
     .gpx-demo-grid {
     grid-template-columns: 1fr;
+    }
+
+    .gpx-density-test-frame {
+    height: 1180px;
     }
 
     .rider-grid {
