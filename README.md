@@ -38,6 +38,23 @@ The script caps the long edge at 1600 pixels and saves JPEGs at quality 92 by de
 npm run images:optimize -- -MaxDimension 1200 -Quality 90
 ```
 
+## Route thumbnails
+
+Generate simplified SVG thumbnails for every GPX file under `public/assets/gpx/`:
+
+```sh
+npm run routes:thumbnails
+```
+
+SVGs are written to `public/assets/img/routes/`. When scanning a directory, a `name_preview.gpx` file takes precedence over its matching `name.gpx`. You can pass a GPX file or a different input directory, followed by an optional output directory:
+
+```sh
+npm run routes:thumbnails -- public/assets/gpx/Lunch_Ride_preview.gpx
+npm run routes:thumbnails -- path/to/gpx-files path/to/output
+```
+
+The thumbnails retain only route geometry, simplify it to fit the image, and omit timestamps and sensor data. The route itself can still reveal locations, so only generate thumbnails for routes you intend to publish.
+
 ## Deployment
 
 The Vercel configuration selects the **Other** framework preset, skips the build command, and publishes `public/` directly. Clean URLs make pages such as `rides.html` available at `/rides`. `.vercelignore` excludes `private/`.
@@ -50,12 +67,13 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 ### [Unreleased]
 
 - Add a separate area group ride catalogue with reusable cards, status examples, and prioritized Instagram, Discord, or website links.
+- Add interactive Leaflet and MapLibre GPX map demos with a sanitized route preview.
+- Add a script for generating SVG route thumbnails from GPX files.
 
 ### Features I'd like to add to this project
 
 - Route library. List Strava routes we endorse that aren't group rides such as blunk loop, doolittle O&B, earn your ice cream, 111 o&B, many other routes. add a description for each
 - Live tracking. This one is complex and low cost/benefit at the moment. Imagine a way to report live location from one or more captains of the team to allow jump ins and live race tracking. This is complex and would require backend development but could be a really cool feature. 
-- custom javascript library selection for gpx map display. evaluate options and show demos given a sample gpx file
 
 
 ### [1.0.4] - 2026-12-30

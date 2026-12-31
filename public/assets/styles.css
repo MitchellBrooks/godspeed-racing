@@ -516,6 +516,247 @@ gpx-route-map {
     color: var(--pink);
 }
 
+.gpx-renderer-section {
+    background: var(--paper);
+}
+
+.gpx-demo-loader {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: -10px 0 28px;
+}
+
+.gpx-load-button {
+    flex: 0 0 auto;
+    padding: 13px 18px;
+    border: 0;
+    color: var(--white);
+    background: var(--ink);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.gpx-load-button:hover,
+.gpx-load-button:focus-visible {
+    color: var(--white);
+    background: var(--pink);
+}
+
+.gpx-load-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+#gpx-demo-status {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.gpx-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+.gpx-demo-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+
+.gpx-demo-heading {
+    display: flex;
+    min-height: 70px;
+    align-items: start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.gpx-demo-kicker {
+    margin: 0 0 7px;
+    color: var(--pink);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.gpx-demo-heading h3 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.gpx-demo-complexity {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.gpx-demo-description {
+    min-height: 74px;
+    margin: 12px 0 18px;
+    color: #5d5d5b;
+    font-size: 0.86rem;
+    line-height: 1.65;
+}
+
+.gpx-demo-map {
+    position: relative;
+    flex: 0 0 320px;
+    height: 320px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #e8e8e6;
+}
+
+.gpx-demo-map [data-map-placeholder] {
+    display: grid;
+    height: 100%;
+    margin: 0;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    text-align: center;
+    place-items: center;
+}
+
+.gpx-demo-map .leaflet-container {
+    width: 100%;
+    height: 100%;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+.gpx-demo-map .maplibregl-map {
+    width: 100%;
+    height: 100%;
+}
+
+.gpx-demo-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.gpx-demo-summary strong {
+    color: var(--ink);
+}
+
+.gpx-demo-summary[hidden],
+.gpx-demo-profile[hidden] {
+    display: none;
+}
+
+.gpx-demo-profile {
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--paper);
+}
+
+.gpx-demo-profile p {
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.gpx-demo-profile p span {
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.gpx-demo-profile svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gpx-profile-fill {
+    fill: rgb(240 75 145 / 16%);
+}
+
+.gpx-profile-line {
+    fill: none;
+    stroke: var(--pink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+}
+
+.gpx-demo-features {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0;
+    padding-left: 18px;
+    color: #5d5d5b;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.gpx-demo-specs {
+    display: grid;
+    gap: 9px;
+    margin: auto 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.gpx-demo-specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+.gpx-demo-specs dt {
+    color: var(--muted);
+}
+
+.gpx-demo-specs dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+}
+
+.gpx-demo-privacy {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.gpx-demo-privacy code {
+    color: var(--ink);
+    font-size: 0.92em;
+}
+
 .sponsors-section {
     background: var(--white);
 }
@@ -1016,6 +1257,16 @@ rider-card {
     margin-bottom: 30px;
     }
 
+    .gpx-demo-loader {
+    align-items: start;
+    flex-direction: column;
+    margin-top: 0;
+    }
+
+    .gpx-demo-grid {
+    grid-template-columns: 1fr;
+    }
+
     .rider-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1060,6 +1311,30 @@ rider-card {
 
     .hero {
     padding-top: 145px;
+    }
+
+    .gpx-demo-card {
+    padding: 18px;
+    }
+
+    .gpx-demo-heading {
+    flex-direction: column;
+    gap: 8px;
+    }
+
+    .gpx-demo-description {
+    min-height: 0;
+    }
+
+    .gpx-demo-map {
+    flex-basis: 280px;
+    height: 280px;
+    }
+
+    .gpx-demo-specs div {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
     }
 
     .site-footer {

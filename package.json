@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "version:increment": "node scripts/increment-version.js",
-    "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1"
+    "images:optimize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/optimize-images.ps1",
+    "routes:thumbnails": "node scripts/generate-route-thumbnails.js"
   },
   "dependencies": {
     "express": "^4.18.2"

@@ -14,6 +14,7 @@
   <link rel="icon" href="assets/img/favicon.ico">
   <script src="assets/js/site-shell.js" defer></script>
   <script src="assets/js/area-rides.js" defer></script>
+  <script src="assets/js/gpx-map-demos.js" defer></script>
   <script src="assets/js/vendor/tsparticles.engine.min.js" defer></script>
   <script src="assets/js/vendor/tsparticles.slim.bundle.min.js" defer></script>
   <script src="assets/js/particles-background.js" defer></script>
@@ -29,6 +30,95 @@
         <h1 id="area-rides-title">Find your ride.<br><span>Meet the community.</span></h1>
         <p class="page-hero-copy">Group rides hosted by cycling teams and clubs across the area.</p>
         <a class="hero-link" href="#area-ride-directory">Browse area rides <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section gpx-renderer-section" id="gpx-map-demos" aria-labelledby="gpx-renderer-title">
+      <div class="section-inner">
+        <div class="ride-groups-heading">
+          <div>
+            <p class="section-label">Choose your map style</p>
+            <h2 id="gpx-renderer-title">Route map demos</h2>
+          </div>
+          <p>Compare two interactive renderers using the same ride: a lightweight classic map and a highly customizable vector map.</p>
+        </div>
+
+        <div class="gpx-demo-loader">
+          <button class="gpx-load-button" id="load-gpx-demos" type="button">Load both map demos</button>
+          <p id="gpx-demo-status" aria-live="polite">The route preview is 61.7 KB. Map libraries and map tiles load only after you press the button.</p>
+        </div>
+
+        <div class="gpx-demo-grid">
+          <article class="gpx-demo-card" aria-labelledby="leaflet-demo-title">
+            <div class="gpx-demo-heading">
+              <div>
+                <p class="gpx-demo-kicker">Lightweight and straightforward</p>
+                <h3 id="leaflet-demo-title">Leaflet</h3>
+              </div>
+              <span class="gpx-demo-complexity">Lower complexity</span>
+            </div>
+            <p class="gpx-demo-description">A classic 2D map. Great for a clean route line, start/end markers, popups, zoom controls, and a compact elevation profile.</p>
+            <div class="gpx-demo-map" id="leaflet-demo-map" role="region" aria-label="Leaflet route map demo">
+              <p data-map-placeholder>Load demos to view this route on a Leaflet map.</p>
+            </div>
+            <div class="gpx-demo-summary" data-route-summary hidden>
+              <span><strong data-route-distance></strong> route distance</span>
+              <span><strong data-route-climb></strong> estimated climbing</span>
+            </div>
+            <div class="gpx-demo-profile" data-route-profile hidden>
+              <p>Elevation profile <span>(approx.)</span></p>
+              <svg viewBox="0 0 600 120" role="img" aria-label="Route elevation profile"></svg>
+            </div>
+            <ul class="gpx-demo-features">
+              <li>Fast to load and easy to theme.</li>
+              <li>Simple touch-friendly pan and zoom.</li>
+              <li>Route, distance, climb, and elevation profile.</li>
+            </ul>
+            <dl class="gpx-demo-specs">
+              <div><dt>Map JavaScript</dt><dd>~43 KB gzipped</dd></div>
+              <div><dt>Setup effort</dt><dd>Low — about 2–4 hours</dd></div>
+              <div><dt>Extra requirements</dt><dd>Tile provider and attribution</dd></div>
+            </dl>
+          </article>
+
+          <article class="gpx-demo-card" aria-labelledby="maplibre-demo-title">
+            <div class="gpx-demo-heading">
+              <div>
+                <p class="gpx-demo-kicker">Highly stylable and smooth</p>
+                <h3 id="maplibre-demo-title">MapLibre GL JS</h3>
+              </div>
+              <span class="gpx-demo-complexity">More complexity</span>
+            </div>
+            <p class="gpx-demo-description">A WebGL vector map. Better for branded map styles, smooth zoom and rotation, custom route layers, and richer interactions.</p>
+            <div class="gpx-demo-map" id="maplibre-demo-map" role="region" aria-label="MapLibre route map demo">
+              <p data-map-placeholder>Load demos to view this route on a custom-styled map.</p>
+            </div>
+            <div class="gpx-demo-summary" data-route-summary hidden>
+              <span><strong data-route-distance></strong> route distance</span>
+              <span><strong data-route-climb></strong> estimated climbing</span>
+            </div>
+            <div class="gpx-demo-profile" data-route-profile hidden>
+              <p>Elevation profile <span>(approx.)</span></p>
+              <svg viewBox="0 0 600 120" role="img" aria-label="Route elevation profile"></svg>
+            </div>
+            <ul class="gpx-demo-features">
+              <li>Custom dark vector basemap to match team colors.</li>
+              <li>Smooth zoom, rotation, and pitch controls.</li>
+              <li>Route layers, endpoints, distance, and elevation profile.</li>
+            </ul>
+            <dl class="gpx-demo-specs">
+              <div><dt>Map JavaScript</dt><dd>~245 KB gzipped</dd></div>
+              <div><dt>Setup effort</dt><dd>Medium — about 1–2 days</dd></div>
+              <div><dt>Extra requirements</dt><dd>Vector style, tile provider, and attribution</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <p class="gpx-demo-privacy">
+          The preview keeps route coordinates and elevation, but strips timestamps and sensor data. The route itself can still reveal locations.
+          Leaflet uses OpenStreetMap tiles; MapLibre uses CARTO vector tiles. Map providers receive requests for the areas viewed.
+          Before publishing this page, move the original 4.8 MB <code>Lunch_Ride.gpx</code> out of <code>public/</code> if it should not be downloadable.
+        </p>
       </div>
     </section>
 
