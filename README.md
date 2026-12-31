@@ -78,8 +78,6 @@ The user's decision is to strip sensor and user data from both full-density and 
 
 Run focused tests with `npm run test:gpx:sanitize` and `npm run test:gpx:previews`.
 
-When running the local Express server, `/area-rides` also shows a local-only Leaflet comparison of the full-density GPX and its preview when both files are available. The full-density file is served only to loopback requests, and the comparison endpoints are disabled when `NODE_ENV=production`. For a standalone comparison, run `npm run gpx:compare` and open <http://127.0.0.1:4174>. Neither comparison is deployed.
-
 ## Deployment
 
 The Vercel configuration selects the **Other** framework preset, skips the build command, and publishes `public/` directly. Clean URLs make pages such as `rides.html` available at `/rides`. `.vercelignore` excludes `private/`.
@@ -92,8 +90,6 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 ### [Unreleased]
 
 - Add a separate area group ride catalogue with reusable cards, status examples, and prioritized Instagram, Discord, or website links.
-- Add interactive Leaflet and MapLibre GPX map demos with a sanitized route preview.
-- Add a local-only full-density and preview GPX comparison to `/area-rides`.
 - Add scripts for generating sanitized low-density GPX previews and SVG route thumbnails.
 - Add an in-place GPX sanitizer for timestamps, sensor fields, and personal metadata.
 

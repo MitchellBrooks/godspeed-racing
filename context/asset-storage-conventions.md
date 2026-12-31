@@ -37,5 +37,3 @@ The sanitizer rewrites GPX files in place without backups. The user chose this b
 4. Run `npm run gpx:sanitize` to sanitize every GPX in both the private source and public preview directories without regenerating previews.
 
 Keep the high-density source out of `public/`; visitors should receive a preview only when an interactive map needs it, or an SVG thumbnail for static route cards.
-
-For testing point reduction, `/area-rides` reveals a side-by-side Leaflet comparison only when the local Express server can access both GPX files. The full-density source is served only to loopback requests, and the comparison page and GPX endpoint are disabled when `NODE_ENV=production`. The standalone `npm run gpx:compare` utility also serves the comparison over loopback. Neither comparison page is included in the deployed static site.
