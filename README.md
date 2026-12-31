@@ -55,13 +55,17 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 
 - Route library. List Strava routes we endorse that aren't group rides such as blunk loop, doolittle O&B, earn your ice cream, 111 o&B, many other routes. add a description for each
 - Live tracking. This one is complex and low cost/benefit at the moment. Imagine a way to report live location from one or more captains of the team to allow jump ins and live race tracking. This is complex and would require backend development but could be a really cool feature. 
-- make header shorter on mobile. logo may need desized or less padding
+- make header shorter on mobile. logo may need desized or less padding. sitewide might be a good idea too
+- use flexbox to align card heights/elements eg the icons on area rides or the maps on area rides
+- custom javascript library selection for gpx map display. evaluate options and show demos given a sample gpx file
+
 
 ### [1.0.4] - 2026-12-30
 
 - Automated versioning
 - Improve SEO
 - Adjust Russo bio
+- Make header smaller
 
 ### [Released]
 

@@ -934,19 +934,19 @@ rider-card {
 
 @media (max-width: 720px) {
     .site-header {
-    padding: 22px 24px;
+    padding: 12px 18px;
     }
 
     .site-logo {
-    width: 120px;
+    width: 100px;
     }
 
     .site-nav {
-    gap: 18px;
+    gap: 12px;
     }
 
     .site-nav a {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     }
 
     .hero {
@@ -1011,7 +1011,20 @@ rider-card {
     .site-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
+    padding: 10px 18px;
+    }
+
+    .site-logo {
+    width: 88px;
+    }
+
+    .site-nav {
+    gap: 12px;
+    }
+
+    .site-nav a {
+    font-size: 0.56rem;
     }
 
     .hero {
@@ -1021,6 +1034,16 @@ rider-card {
     .site-footer {
     align-items: flex-start;
     flex-direction: column;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-nav {
+    gap: 5px;
+    }
+
+    .site-nav a {
+    font-size: 0.52rem;
     }
 }
 
