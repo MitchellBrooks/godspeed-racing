@@ -104,7 +104,7 @@ To start a release, run `npm run version:increment -- major`, `npm run version:i
 - Live tracking. This one is complex and low cost/benefit at the moment. Imagine a way to report live location from one or more captains of the team to allow jump ins and live race tracking. This is complex and would require backend development but could be a really cool feature. 
 
 
-### [1.0.4] - 2026-12-30
+### [1.0.4] - 2027-01-01
 
 - Automated versioning
 - Improve SEO
