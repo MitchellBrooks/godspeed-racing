@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Find group rides hosted by cycling teams and clubs around Louisville, Kentucky. Check ride days, status, distance, and organizer details.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Godspeed Racing">
+  <meta property="og:title" content="Louisville Area Group Rides | Godspeed Racing">
+  <meta property="og:description" content="Find local cycling group rides around Louisville, with organizer details and current ride status.">
+  <title>Louisville Area Group Rides | Godspeed Racing</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="assets/img/favicon.ico">
+  <script src="assets/js/site-shell.js" defer></script>
+  <script src="assets/js/area-rides.js" defer></script>
+  <script src="assets/js/route-library-poc.js" defer></script>
+  <script src="assets/js/vendor/tsparticles.engine.min.js" defer></script>
+  <script src="assets/js/vendor/tsparticles.slim.bundle.min.js" defer></script>
+  <script src="assets/js/particles-background.js" defer></script>
+</head>
+<body>
+  <site-header class="site-header" role="banner" active-page="area-rides"></site-header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="area-rides-title">
+      <div id="particles-background" class="particle-background" aria-hidden="true"></div>
+      <div class="page-hero-content">
+        <p class="rides-kicker">Around Louisville</p>
+        <h1 id="area-rides-title">Find your ride.<br><span>Meet the community.</span></h1>
+        <p class="page-hero-copy">Group rides hosted by cycling teams and clubs across the area.</p>
+        <a class="hero-link" href="#area-ride-directory">Browse area rides <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <hr class="area-rides-divider" aria-hidden="true">
+
+    <section class="section route-library-poc" id="route-library-poc" aria-labelledby="route-library-title">
+      <div class="section-inner">
+        <div class="ride-groups-heading">
+          <div>
+            <p class="section-label">Route library prototype</p>
+            <h2 id="route-library-title">Explore a route</h2>
+          </div>
+          <p>Open the SVG thumbnail to load an interactive Leaflet map. The selected route expands across the grid; on mobile, the map uses the full single-column layout.</p>
+        </div>
+
+        <div class="route-library-grid" data-route-library>
+          <article class="route-library-card" data-route-card data-gpx-url="assets/gpx/Lunch_Ride_preview.gpx">
+            <button
+              class="route-library-trigger"
+              type="button"
+              data-route-toggle
+              aria-expanded="false"
+              aria-controls="lunch-ride-details">
+              <span class="route-library-thumbnail">
+                <img
+                  src="assets/img/routes/Lunch_Ride.svg"
+                  alt="Map thumbnail for the Lunch Ride route"
+                  width="640"
+                  height="360"
+                  loading="lazy">
+                <span class="route-library-thumbnail-hint" aria-hidden="true">Open route</span>
+              </span>
+              <span class="route-library-card-copy">
+                <span class="route-library-kicker">Interactive preview</span>
+                <span class="route-library-card-title">Lunch Ride</span>
+                <span class="route-library-card-description">Click to load the sanitized, low-density GPX on a Leaflet map.</span>
+                <span class="route-library-toggle-copy" data-route-toggle-copy>Open map</span>
+              </span>
+            </button>
+            <div class="route-library-detail" id="lunch-ride-details" data-route-detail hidden>
+              <div class="route-map-panel" data-route-map-panel hidden>
+                <div class="route-map-toolbar">
+                  <div>
+                    <p class="route-map-label">Interactive Leaflet map</p>
+                    <p class="route-map-status" data-route-status role="status" aria-live="polite">Loading route…</p>
+                  </div>
+                  <button class="route-map-fit-button" type="button" data-fit-route disabled>Fit route</button>
+                </div>
+                <div class="route-library-map" data-route-map role="region" aria-label="Interactive Lunch Ride route map"></div>
+                <div class="route-map-summary">
+                  <span><strong data-route-distance>—</strong> estimated distance</span>
+                  <span><strong data-route-points>—</strong> route points</span>
+                  <span>Map tiles from OpenStreetMap</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="route-library-card route-library-card--placeholder" data-route-card>
+            <button
+              class="route-library-trigger"
+              type="button"
+              data-route-toggle
+              aria-expanded="false"
+              aria-controls="second-route-details">
+              <span class="route-library-placeholder-art" aria-hidden="true">
+                <span>+</span>
+                <span>Route thumbnail goes here</span>
+              </span>
+              <span class="route-library-card-copy">
+                <span class="route-library-kicker">Ready for another route</span>
+                <span class="route-library-card-title">Second route</span>
+                <span class="route-library-card-description">Select this card to see where another route and map will appear.</span>
+                <span class="route-library-toggle-copy" data-route-toggle-copy>View placeholder</span>
+              </span>
+            </button>
+            <div class="route-library-detail" id="second-route-details" data-route-detail hidden>
+              <p class="route-library-placeholder-message">
+                Add a sanitized low-density GPX preview and its generated SVG thumbnail to make this route interactive.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="route-library-note">The map loads only after a route is selected. Leaflet uses OpenStreetMap tiles; the tile provider receives requests for the map area you view.</p>
+      </div>
+    </section>
+
+    <section class="section area-rides-directory" id="area-ride-directory" aria-labelledby="area-ride-directory-title">
+      <div class="section-inner">
+        <div class="ride-groups-heading">
+          <div>
+            <p class="section-label">Independent local groups</p>
+            <h2 id="area-ride-directory-title">Area rides</h2>
+          </div>
+          <p>Sample listings demonstrate the ride status labels. Confirm schedules and details with the organizer before heading out.</p>
+        </div>
+
+        <div class="area-ride-grid" aria-live="polite">
+          <area-group-ride
+            ride-title="RF Wednesdays"
+            team-name="Ridenfaden"
+            distance="TBD"
+            day="Wednesday"
+            status="active"
+            instagram-url="https://www.instagram.com/crazyridenfadencyclists/"
+            description="Placeholder listing for layout demonstration. Confirm ride details with the organizer.">
+          </area-group-ride>
+          <area-group-ride
+            ride-title="B2B"
+            team-name="Major Taylor Louisville"
+            distance="TBD"
+            day="Tuesday"
+            status="off-season"
+            instagram-url="https://www.instagram.com/majortaylorlouisville/"
+            description="Placeholder listing for layout demonstration. Confirm ride details with the organizer.">
+          </area-group-ride>
+          <area-group-ride
+            ride-title="Tasty Thursday"
+            team-name="Major Taylor Louisville"
+            distance="TBD"
+            day="Thursday"
+            status="rained-out"
+            instagram-url="https://www.instagram.com/majortaylorlouisville/"
+            description="Placeholder listing for layout demonstration. Confirm ride details with the organizer.">
+          </area-group-ride>
+          <area-group-ride
+            ride-title="Tuesday Night Worlds"
+            team-name="Purple Rides"
+            distance="TBD"
+            day="Tuesday"
+            status="needs-confirmation"
+            discord-url="https://discord.gg/t6JxVWQFN"
+            description="Placeholder listing for layout demonstration. Confirm ride details with the organizer.">
+          </area-group-ride>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <site-footer class="site-footer" role="contentinfo"></site-footer>
+</body>
+</html>

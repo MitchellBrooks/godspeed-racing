@@ -11,6 +11,10 @@ app.get('/rides', (req, res) => {
   res.sendFile(path.join(publicDirectory, 'rides.html'));
 });
 
+app.get('/area-rides', (req, res) => {
+  res.sendFile(path.join(publicDirectory, 'area-rides.html'));
+});
+
 app.get('/sponsors', (req, res) => {
   res.sendFile(path.join(publicDirectory, 'sponsors.html'));
 });
